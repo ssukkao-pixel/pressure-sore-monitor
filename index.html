@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ระบบเฝ้าระวังและป้องกันแผลกดทับ</title>
+<meta name="theme-color" content="#0e7490">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="แผลกดทับ">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef5f7;--card:#fff;--ink:#16303b;--mut:#6b8794;--pri:#0e7490;--line:#dbe8ee;--soft:#f4fafc;--sh:0 1px 2px rgba(16,60,80,.06),0 10px 30px rgba(16,60,80,.10)}
+@media(prefers-color-scheme:dark){:root{--bg:#0b1519;--card:#122229;--ink:#e5f1f5;--mut:#8fb0bc;--line:#223943;--soft:#0e1d23;--sh:0 10px 30px rgba(0,0,0,.4)}}
+*{box-sizing:border-box}body{margin:0;font-family:'Noto Sans Thai','Sarabun',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased;min-height:100vh}
+.hero{background:linear-gradient(135deg,#0e7490 0%,#0891b2 55%,#14b8a6 100%);color:#fff;padding:calc(env(safe-area-inset-top) + 28px) 18px 90px;position:relative;overflow:hidden;text-align:center}
+.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.1)}
+.hero::before{width:300px;height:300px;right:-80px;top:-120px}.hero::after{width:240px;height:240px;left:-70px;bottom:-130px}
+.hero>*{position:relative;z-index:1}
+.logo{width:118px;height:118px;object-fit:contain;filter:drop-shadow(0 10px 22px rgba(0,0,0,.3));animation:fl 4s ease-in-out infinite}@keyframes fl{50%{transform:translateY(-7px)}}
+h1{font-size:clamp(22px,5vw,32px);margin:14px 0 4px;font-weight:800}.sub{opacity:.9;font-size:15px}
+.wrap{max-width:900px;margin:-60px auto 0;padding:0 14px 30px;position:relative;z-index:2}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px}
+a.card{display:block;text-decoration:none;color:inherit;background:var(--card);border-radius:24px;padding:20px;box-shadow:var(--sh);border:1px solid var(--line);transition:.2s;position:relative;overflow:hidden}
+a.card:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(14,116,144,.25)}a.card:active{transform:scale(.98)}
+a.card::before{content:"";position:absolute;inset:0 0 auto 0;height:6px;background:var(--g)}
+.ic{width:84px;height:84px;border-radius:24px;display:grid;place-items:center;background:var(--g);box-shadow:0 10px 22px var(--s);margin-bottom:14px}
+.ic svg{width:52px;height:52px}
+.card h2{margin:0 0 4px;font-size:20px}.en{color:var(--mut);font-size:13px;font-weight:500}
+.card p{color:var(--mut);margin:10px 0;font-size:14.5px}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}.tags span{background:var(--soft);border:1px solid var(--line);border-radius:99px;padding:2px 10px;font-size:12.5px}
+.go{display:flex;align-items:center;justify-content:center;gap:8px;background:var(--g);color:#fff;border-radius:14px;padding:12px;font-weight:700}
+.a1{--g:linear-gradient(135deg,#0e7490,#14b8a6);--s:rgba(14,116,144,.35)}.a2{--g:linear-gradient(135deg,#7c3aed,#c026d3);--s:rgba(124,58,237,.35)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;margin-top:16px;box-shadow:var(--sh)}
+.box h3{margin:0 0 8px;font-size:16px}.row{display:flex;gap:10px;flex-wrap:wrap}
+button,.btn{font:inherit;border:0;border-radius:12px;padding:10px 16px;font-weight:600;cursor:pointer;background:linear-gradient(135deg,#0e7490,#0891b2);color:#fff}
+button.s{background:var(--soft);color:var(--pri);border:1.5px solid var(--pri)}
+details{margin-top:8px}summary{cursor:pointer;font-weight:600;color:var(--pri)}details p{margin:6px 0;color:var(--mut);font-size:14px}
+input{font:inherit;padding:9px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--soft);color:var(--ink);width:100%;margin:4px 0 8px}
+label{font-size:13px;color:var(--mut)}.hide{display:none}.mut{color:var(--mut);font-size:13px}
+#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#16303b;color:#fff;padding:12px 22px;border-radius:14px;display:none;z-index:9}
+footer{text-align:center;color:var(--mut);font-size:12.5px;padding:10px 16px 30px}
+</style>
+</head>
+<body>
+<div class="hero">
+  <img class="logo" src="icons/logo.png" alt="โรงพยาบาลกลาง สำนักการแพทย์ กรุงเทพมหานคร">
+  <h1>ระบบเฝ้าระวังและป้องกันแผลกดทับ</h1>
+  <div class="sub">กลุ่มภารกิจด้านการพยาบาล โรงพยาบาลกลาง • KSKIN Bundle</div>
+</div>
+<div class="wrap">
+  <div class="grid">
+    <a class="card a1" href="assessment.html">
+      <div class="ic"><svg viewBox="0 0 64 64" fill="none"><rect x="14" y="10" width="36" height="46" rx="6" fill="#fff"/><rect x="24" y="6" width="16" height="9" rx="4" fill="#fff" stroke="#0e7490" stroke-width="3"/><path d="M21 27l3.5 3.5L31 24M21 40l3.5 3.5L31 37" stroke="#0e7490" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M36 28h8M36 41h8" stroke="#0e7490" stroke-width="3.5" stroke-linecap="round"/></svg></div>
+      <h2>บันทึกการเฝ้าระวัง</h2><div class="en">Braden Scale • ประเมินรายบุคคล</div>
+      <p>ประเมินความเสี่ยง 6 ด้าน คำนวณระดับ N/L/M/H บอกความถี่ประเมินซ้ำ (7 วัน / 3 วัน / ทุกวัน) บันทึกแผลและระดับ Stage พร้อมรูปอ้างอิง</p>
+      <div class="tags"><span>ใช้ทุกวัน</span><span>ส่งเข้า Google Sheet</span><span>สรุปรายเดือน</span></div>
+      <div class="go">เริ่มบันทึก →</div>
+    </a>
+    <a class="card a2" href="prevalence.html">
+      <div class="ic"><svg viewBox="0 0 64 64" fill="none"><circle cx="28" cy="28" r="15" fill="#fff"/><circle cx="28" cy="28" r="9" fill="#c026d3" opacity=".25"/><path d="M39 39l13 13" stroke="#fff" stroke-width="7" stroke-linecap="round"/><path d="M21 28h14M28 21v14" stroke="#7c3aed" stroke-width="4" stroke-linecap="round"/></svg></div>
+      <h2>สำรวจความชุกแผลกดทับ</h2><div class="en">Prevalence Survey • ทั้งหอผู้ป่วย</div>
+      <p>สำรวจผู้ป่วยทั้งหน่วยงาน บันทึกแผลหลายตำแหน่ง ถ่ายรูปแผล ตรวจสอบความถูกต้อง และดูสรุปความชุกแยกตามหอและกลุ่มงาน</p>
+      <div class="tags"><span>ถ่ายรูปแผล</span><span>ตรวจสอบความถูกต้อง</span><span>สรุปความชุก</span></div>
+      <div class="go">เริ่มสำรวจ →</div>
+    </a>
+  </div>
+
+  <div class="box"><h3>📲 ติดตั้งไว้บนหน้าจอ</h3>
+    <div class="row"><button id="inst" class="hide">⬇️ ติดตั้งแอป</button><button class="s" id="cfgBtn">⚙️ ตั้งค่า URL (ผู้ดูแล)</button></div>
+    <details><summary>วิธีติดตั้งบน iPhone / iPad</summary><p>เปิดหน้านี้ด้วย Safari → กดปุ่มแชร์ (สี่เหลี่ยมมีลูกศรขึ้น) → เลือก "เพิ่มลงในหน้าจอโฮม"</p></details>
+    <details><summary>วิธีติดตั้งบน Android</summary><p>เปิดด้วย Chrome → กดเมนูสามจุดมุมขวาบน → "ติดตั้งแอป" หรือ "เพิ่มลงในหน้าจอหลัก" (หรือกดปุ่มติดตั้งด้านบนถ้ามี) กดไอคอนค้างไว้จะมีทางลัดเข้าแต่ละแอปโดยตรง</p></details>
+    <details><summary>วิธีติดตั้งบนคอมพิวเตอร์</summary><p>เปิดด้วย Chrome หรือ Edge → กดไอคอนติดตั้งที่ท้ายช่องที่อยู่เว็บ → "ติดตั้ง"</p></details>
+  </div>
+
+  <div class="box hide" id="cfgBox"><h3>⚙️ ตั้งค่า URL สำหรับผู้ดูแล (ไม่จำเป็น ถ้าแก้ไฟล์ config.js แล้ว)</h3>
+    <label>Web app URL ของแอปเฝ้าระวัง (Code.gs)</label><input id="u1" placeholder="https://script.google.com/macros/s/.../exec">
+    <label>Web app URL ของแอปสำรวจความชุก (Prevalence_Code.gs)</label><input id="u2" placeholder="https://script.google.com/macros/s/.../exec">
+    <div class="row"><button id="save">💾 บันทึกในเครื่องนี้</button><button class="s" id="link">🔗 สร้างลิงก์ตั้งค่าให้เพื่อนร่วมงาน</button></div>
+    <input id="out" class="hide" readonly>
+    <p class="mut">ลิงก์ตั้งค่ามี URL ของระบบอยู่ ควรส่งเฉพาะในกลุ่มภายในหน่วยงาน และไม่ควรใส่ URL ลงในโค้ดบน GitHub</p>
+  </div>
+</div>
+<footer><b>โรงพยาบาลกลาง สำนักการแพทย์ กรุงเทพมหานคร</b><br>ข้อมูลผู้ป่วยเป็นข้อมูลอ่อนไหวตาม PDPA • บันทึกเท่าที่จำเป็น ไม่กรอกชื่อ-สกุล • เก็บรักษาและเข้าถึงเฉพาะผู้เกี่ยวข้อง</footer>
+<div id="toast"></div>
+<script>
+const $=s=>document.querySelector(s),toast=m=>{const t=$('#toast');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',2600)};
+const K=['url','pv_url'];                      // คีย์ที่แอปทั้งสองใช้เก็บ URL (เก็บเป็น JSON string)
+const get=k=>{try{return JSON.parse(localStorage.getItem(k)||'""')}catch(e){return''}};
+const put=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+// รับลิงก์ตั้งค่า #setup=...
+if(location.hash.startsWith('#setup=')){try{const j=JSON.parse(decodeURIComponent(escape(atob(location.hash.slice(7)))));
+  if(j.a)put(K[0],j.a);if(j.b)put(K[1],j.b);toast('✅ ตั้งค่าการเชื่อมต่อเรียบร้อย')}catch(e){toast('ลิงก์ตั้งค่าไม่ถูกต้อง')}history.replaceState(null,'',location.pathname)}
+$('#cfgBtn').onclick=()=>{$('#cfgBox').classList.toggle('hide');$('#u1').value=get(K[0]);$('#u2').value=get(K[1])};
+$('#save').onclick=()=>{put(K[0],$('#u1').value.trim());put(K[1],$('#u2').value.trim());toast('✅ บันทึกแล้ว')};
+$('#link').onclick=()=>{const j=btoa(unescape(encodeURIComponent(JSON.stringify({a:$('#u1').value.trim(),b:$('#u2').value.trim()}))));
+  const o=$('#out');o.value=location.origin+location.pathname+'#setup='+j;o.classList.remove('hide');o.select();try{navigator.clipboard.writeText(o.value);toast('คัดลอกลิงก์แล้ว')}catch(e){}};
+let dp;addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;$('#inst').classList.remove('hide')});
+$('#inst').onclick=async()=>{if(dp){dp.prompt();await dp.userChoice;dp=null;$('#inst').classList.add('hide')}};
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+</script>
+</body>
+</html>

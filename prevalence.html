@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>สำรวจความชุกแผลกดทับ</title><script src="config.js"></script><meta name="theme-color" content="#0e7490"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef5f7;--card:#fff;--ink:#16303b;--mut:#6b8794;--pri:#0e7490;--pri2:#0891b2;--acc:#14b8a6;--line:#dbe8ee;--soft:#f4fafc;--ok:#16a34a;--bad:#e11d48;--warn:#f59e0b;--sh:0 1px 2px rgba(16,60,80,.06),0 8px 24px rgba(16,60,80,.07)}
+@media(prefers-color-scheme:dark){:root{--bg:#0b1519;--card:#122229;--ink:#e5f1f5;--mut:#8fb0bc;--line:#223943;--soft:#0e1d23;--sh:0 8px 24px rgba(0,0,0,.35)}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:'Noto Sans Thai','Sarabun',system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:15.5px;line-height:1.55;-webkit-font-smoothing:antialiased}
+header{background:linear-gradient(135deg,#0e7490 0%,#0891b2 55%,#14b8a6 100%);color:#fff;padding:18px 16px 56px;position:relative;overflow:hidden}
+header::after{content:"";position:absolute;right:-60px;top:-80px;width:240px;height:240px;border-radius:50%;background:rgba(255,255,255,.12)}
+header::before{content:"";position:absolute;left:-40px;bottom:-90px;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,.08)}
+.hin{max-width:960px;margin:0 auto;display:flex;gap:12px;align-items:center;flex-wrap:wrap;position:relative;z-index:1}
+.logo{width:46px;height:46px;border-radius:14px;background:rgba(255,255,255,.2);backdrop-filter:blur(6px);display:grid;place-items:center;font-size:24px}
+.ht{flex:1;min-width:180px}.ht h1{font-size:19px;font-weight:700;margin:0;letter-spacing:.2px}.ht small{opacity:.85;font-size:12.5px}
+header select,header button{font:inherit;font-size:14px;padding:8px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.18);color:#fff;backdrop-filter:blur(6px)}
+header select option{color:#16303b}header button{cursor:pointer}
+nav{display:flex;gap:4px;background:var(--card);box-shadow:var(--sh);border-radius:16px;padding:5px;max-width:920px;margin:-32px auto 0;position:sticky;top:8px;z-index:20}
+nav button{flex:1;padding:10px 4px;border:0;border-radius:12px;background:none;font:inherit;font-size:14px;color:var(--mut);cursor:pointer;transition:.2s;display:flex;flex-direction:column;align-items:center;gap:0;line-height:1.3}
+nav button.on{background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;font-weight:600;box-shadow:0 4px 12px rgba(14,116,144,.35)}
+main{max-width:960px;margin:0 auto;padding:16px 12px 90px}
+section{animation:fade .35s ease}@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.card{background:var(--card);border-radius:18px;padding:16px;margin-bottom:14px;box-shadow:var(--sh);border:1px solid var(--line)}
+#t-form{counter-reset:st}
+#t-form .card h2{counter-increment:st}
+#t-form .card h2::before{content:counter(st);display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,var(--pri),var(--acc));color:#fff;font-size:13px;margin-right:10px}
+.card h2{font-size:16.5px;font-weight:700;margin:0 0 12px;color:var(--ink);display:flex;align-items:center}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+label.f{display:flex;flex-direction:column;font-size:12.5px;font-weight:500;color:var(--mut);gap:5px}
+input,select,textarea{font:inherit;font-size:15px;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--soft);color:var(--ink);width:100%;transition:.15s}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--pri2);background:var(--card);box-shadow:0 0 0 4px rgba(8,145,178,.15)}
+.q{margin:14px 0 6px;font-weight:600;font-size:14px}
+.pills{display:flex;gap:8px;flex-wrap:wrap}
+.pills label{border:1.5px solid var(--line);background:var(--soft);border-radius:12px;padding:8px 18px;cursor:pointer;display:flex;gap:8px;align-items:center;transition:.15s;font-size:14.5px}
+.pills label:hover{border-color:var(--pri2)}.pills input{width:auto;accent-color:#fff}
+.pills label:has(input:checked){background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;border-color:transparent;box-shadow:0 3px 10px rgba(14,116,144,.3)}
+.pills label:has(input[value="มี"]:checked){background:linear-gradient(135deg,#e11d48,#f43f5e)}
+.pills label:has(input[value="ไม่บันทึก"]:checked){background:linear-gradient(135deg,#e11d48,#f43f5e)}
+.pills label:has(input[value="N"]:checked){background:linear-gradient(135deg,#e11d48,#f43f5e)}
+.pills label:has(input[value="Y"]:checked){background:linear-gradient(135deg,#16a34a,#22c55e)}
+.btn{background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;border:0;padding:11px 18px;border-radius:12px;font:inherit;font-size:15px;font-weight:600;cursor:pointer;transition:.15s;box-shadow:0 4px 12px rgba(14,116,144,.3)}
+.btn:hover{transform:translateY(-1px)}.btn:active{transform:none}
+.btn.s{background:var(--card);color:var(--pri);border:1.5px solid var(--pri);box-shadow:none}.btn:disabled{opacity:.5}
+#save{position:sticky;bottom:12px;z-index:15;padding:14px;font-size:16.5px;border-radius:16px;box-shadow:0 10px 28px rgba(14,116,144,.45)}
+.w{border:1px solid var(--line);border-left:5px solid var(--bad);border-radius:14px;padding:12px;margin:10px 0;background:var(--soft)}
+.w.IAD{border-left-color:var(--warn)}.w .g{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
+.w b{font-size:14.5px}.thumb{height:84px;border-radius:10px;margin-top:8px;box-shadow:var(--sh)}
+.w input[type=file]{padding:7px;font-size:13px}
+#wsum{margin-top:6px;font-weight:500;background:var(--soft);border-radius:10px;padding:8px 12px;display:inline-block}
+.sc{overflow-x:auto;border-radius:14px;border:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;font-size:13.5px;background:var(--card)}
+th{background:var(--soft);color:var(--mut);font-weight:600;font-size:12.5px;white-space:nowrap;position:sticky;top:0}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+tbody tr:hover,tr:hover td{background:var(--soft)}tr:last-child td{border-bottom:0}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin-bottom:12px}.row>*{flex:1;min-width:140px}
+.row>.btn{flex:0 0 auto}
+#toast{position:fixed;bottom:84px;left:50%;transform:translateX(-50%);background:#16303b;color:#fff;padding:12px 22px;border-radius:14px;display:none;z-index:99;box-shadow:0 10px 30px rgba(0,0,0,.3);font-weight:500}
+.hide{display:none!important}
+.tag{display:inline-block;padding:2px 10px;border-radius:99px;font-size:12px;font-weight:600;color:#fff}.y{background:var(--ok)}.n{background:var(--bad)}.m{background:#94a3b8}
+.v{border-top:1px dashed var(--line);margin-top:10px;padding-top:10px}.v input{margin-top:6px}
+#vlist .card{border-left:5px solid var(--acc)}
+.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}
+.kp>div{background:var(--soft);border-radius:16px;padding:14px;border:1px solid var(--line);border-top:4px solid var(--pri2);font-size:13px;color:var(--mut);font-weight:500}
+.kp>div:nth-child(2){border-top-color:var(--bad)}.kp>div:nth-child(3){border-top-color:var(--warn)}.kp>div:nth-child(4){border-top-color:var(--ok)}.kp>div:nth-child(5){border-top-color:#8b5cf6}
+.num{font-size:30px;font-weight:800;color:var(--ink);line-height:1.2}
+#sres table{margin-bottom:0}#sres>table,#sres>br{display:table}
+#qinfo{color:var(--warn);font-size:13px;font-weight:500}
+small{color:var(--mut)}
+header input{font:inherit;font-size:14px;padding:8px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.18);color:#fff;width:210px;max-width:100%;backdrop-filter:blur(6px)}header input::placeholder{color:rgba(255,255,255,.78)}
+.homebtn{text-decoration:none;font-size:14px;padding:8px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.18);color:#fff;backdrop-filter:blur(6px)}
+.mod2{position:fixed;inset:0;background:rgba(10,30,40,.86);backdrop-filter:blur(8px);display:none;place-items:center;z-index:300;padding:16px}.mod2.on{display:grid}
+.lbox{background:var(--card);border-radius:24px;padding:26px 22px;max-width:360px;width:100%;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.4)}.adm.off{display:none!important}
+header input:focus{background:#fff!important;color:#16303b!important;box-shadow:0 0 0 4px rgba(255,255,255,.4)}header input{font-weight:600}
+.hlogo{width:66px;height:66px;object-fit:contain;flex:none;filter:drop-shadow(0 4px 10px rgba(0,0,0,.3))}
+.lbox .hlogo{width:88px;height:88px;filter:none;margin-bottom:4px}
+@media(max-width:640px){.hsvg{display:none}}
+.opts.long{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}.opts.long label span small{display:block;color:var(--mut);font-size:12.5px;line-height:1.35;margin-top:2px}
+.opts.long label:has(input:checked) span small{color:var(--ink)}
+</style>
+</head>
+<body>
+<header><div class="hin"><img class="hlogo" src="icons/logo.png" alt="โรงพยาบาลกลาง สำนักการแพทย์ กรุงเทพมหานคร"><div class="ht"><h1>สำรวจความชุกแผลกดทับ</h1><small>กลุ่มภารกิจด้านการพยาบาล • Pressure Injury Prevalence Survey</small></div>
+  <input id="ward" list="wlist" placeholder="ระบุหน่วยงาน/หอผู้ป่วย" autocomplete="off" title="หอผู้ป่วย"><datalist id="wlist"></datalist><a href="./" class="homebtn" title="เมนูหลัก">🏠</a><button id="cfg" title="ตั้งค่า">⚙️</button></div></header>
+<nav><button data-t="form" class="on">📝<span>บันทึกสำรวจ</span></button><button data-t="list">📋<span>ข้อมูล</span></button><button data-t="ver">✅<span>ตรวจสอบ</span></button><button data-t="sum">📊<span>สรุป</span></button></nav>
+<main>
+
+<section id="t-form">
+<div class="card"><h2>ข้อมูลผู้ป่วย</h2><div class="g">
+  <label class="f">วันที่สำรวจ<input type="date" id="surveyDate"><small id="dBE"></small></label>
+  <label class="f">HN หรือเลขเตียง (ไม่ต้องกรอกชื่อ)<input id="hn"></label>
+  <label class="f">อายุ (ปี)<input id="age" type="number" min="0"></label>
+  <label class="f">เพศ<select id="sex"><option></option><option>ชาย</option><option>หญิง</option><option>อื่นๆ</option></select></label>
+  <label class="f">Dx.<input id="dx"></label>
+  <label class="f">ประเภทผู้ป่วยแยกตามกลุ่มงาน<select id="group"><option></option><option>วิกฤต</option><option>ศัลยกรรม</option><option>ศัลยกรรมประสาท</option><option>อายุรกรรม</option><option>ศัลยกรรมกระดูก</option><option>สูตินารีเวช</option><option>อื่นๆ</option></select></label>
+  <label class="f hide" id="gOtherWrap">ระบุ<input id="groupOther"></label>
+</div></div>
+
+<div class="card"><h2>ก่อน admit และการประเมินความเสี่ยง</h2>
+  <div class="q">แผลกดทับ ก่อน admit</div><div class="pills" data-r="prePI"><label><input type="radio" name="prePI" value="มี">มี</label><label><input type="radio" name="prePI" value="ไม่มี">ไม่มี</label></div>
+  <div class="q">แผล IAD ก่อน admit</div><div class="pills"><label><input type="radio" name="preIAD" value="มี">มี</label><label><input type="radio" name="preIAD" value="ไม่มี">ไม่มี</label></div>
+  <div class="q">คะแนน Braden score (6-23)</div><div style="max-width:160px"><input id="braden" type="number" min="6" max="23" placeholder="เว้นว่างถ้าไม่ได้ประเมิน"></div>
+  <div class="q">บันทึกการประเมินความเสี่ยงแผลกดทับ</div><div class="pills"><label><input type="radio" name="riskRecorded" value="บันทึก">บันทึก</label><label><input type="radio" name="riskRecorded" value="ไม่บันทึก">ไม่บันทึก</label></div>
+  <div id="whereWrap" class="hide"><div class="q">บันทึกไว้ที่ไหน</div><div class="pills"><label><input type="checkbox" name="where" value="Doctor note">Doctor note</label><label><input type="checkbox" name="where" value="NN">NN (Nurse note)</label></div></div>
+</div>
+
+<div class="card"><h2>ข้อมูลจากการประเมินผิวหนัง</h2>
+  <div id="wlist"></div>
+  <div class="row"><button class="btn s" id="addPI">+ แผลกดทับ</button><button class="btn s" id="addIAD">+ แผล IAD</button></div>
+  <div id="wsum" style="color:var(--mut)"></div>
+  <label class="f" style="margin-top:8px">เลข รพก. ผู้สำรวจ<input id="surveyor" inputmode="numeric" placeholder="เลขประจำตัว รพก." autocomplete="off"></label>
+</div>
+<button class="btn" id="save" style="width:100%">💾 บันทึกและส่งเข้า Google Sheet</button><p id="qinfo" style="color:var(--mut);font-size:13px"></p>
+</section>
+
+<section id="t-list" class="hide"><div class="card"><div class="row">
+  <label class="f">เดือน<input type="month" id="lm"></label>
+  <label class="f">ขอบเขต<select id="ls"><option value="own">หอผู้ป่วยของฉัน</option><option value="all">ทุกหน่วยงาน</option></select></label>
+  <button class="btn" id="lgo">โหลด</button><button class="btn s" id="lcsv">CSV</button></div>
+  <div class="sc"><table id="ltab"></table></div></div></section>
+
+<section id="t-ver" class="hide"><div class="card"><div class="row">
+  <label class="f">เดือน<input type="month" id="vm"></label>
+  <label class="f">หอผู้ป่วย (ว่าง = ทั้งหมด)<input id="vw" list="wlist"></label>
+  <label class="f">แสดง<select id="vf"><option value="todo">ยังไม่ตรวจสอบ</option><option value="all">ทั้งหมด</option></select></label>
+  <label class="f">เลข รพก. ผู้ตรวจสอบ<input id="vby" inputmode="numeric" autocomplete="off"></label>
+  <button class="btn" id="vgo">โหลด</button></div>
+  <p style="color:var(--mut);font-size:13px;margin:0">ตรวจว่าหน่วยงานตอบถูกต้องหรือไม่: จำนวนแผล ตำแหน่ง และระดับแผล</p></div>
+  <div id="vlist"></div></section>
+
+<section id="t-sum" class="hide"><div class="card"><div class="row">
+  <label class="f">เดือน<input type="month" id="sm"></label><button class="btn" id="sgo">ดูสรุป</button></div>
+  <div id="skp"></div><div class="sc" id="sres"></div></div></section>
+</main><div id="login" class="mod2"><div class="lbox"><img class="hlogo" src="icons/logo.png" alt="โรงพยาบาลกลาง สำนักการแพทย์ กรุงเทพมหานคร"><h2 style="margin:6px 0">เข้าสู่ระบบ</h2><p style="color:var(--mut);margin:0 0 12px">กรอกรหัสหน่วยงานที่ได้รับจากผู้ดูแลระบบ<br>(กรอกครั้งเดียวต่อเครื่อง)</p>
+<input id="lc" type="password" autocomplete="off" placeholder="รหัสหน่วยงาน" style="text-align:center;font-size:18px"><div id="lerr" style="color:#e11d48;min-height:1.5em;margin:6px 0;font-size:14px"></div>
+<button class="btn" id="lgo" style="width:100%" type="button">เข้าใช้งาน</button><p style="margin:12px 0 0"><a href="#" id="lurl" style="font-size:12.5px;color:var(--mut)">ตั้งค่า URL (ผู้ดูแลระบบ)</a></p></div></div><div id="toast"></div>
+
+<script>
+const WARDS=['หอผู้ป่วยศัลยกรรมชาย','หอผู้ป่วยศัลยกรรมหญิง','หอผู้ป่วยอายุรกรรมชาย','หอผู้ป่วยอายุรกรรมหญิง','หอผู้ป่วยกระดูกและข้อ','หอผู้ป่วยหนัก (ICU)','หอผู้ป่วยสูติ-นรีเวช','หอผู้ป่วยกุมารเวช'];
+let URL_=''; // ← วาง Web app URL ตรงนี้ หรือกดปุ่ม ⚙️
+const SITES=['ท้ายทอย','หู','ไหล่','สะบัก','ข้อศอก','กระดูกสันหลัง','กระดูกก้นกบ (sacrum)','ก้น/ischium','ตะโพก (trochanter)','สะโพก','เข่า','ตาตุ่ม','ส้นเท้า','นิ้วเท้า/ปลายเท้า','ใบหน้า/จมูก','เยื่อบุ','อื่นๆ'];
+const PIL=['1','2','3','4','Unstageable','DTI'],IADL=['Cat 1','Cat 2'];
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const LS=(k,v)=>v===undefined?JSON.parse(localStorage.getItem(k)||'null'):localStorage.setItem(k,JSON.stringify(v));
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const be=iso=>{if(!iso)return'';const[y,m,d]=iso.split('-');return `${d}/${m}/${+y+543}`};
+const today=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
+const toast=m=>{const t=$('#toast');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',2800)};
+const rv=n=>(document.querySelector(`[name=${n}]:checked`)||{}).value||'';
+
+$('#wlist').innerHTML=WARDS.map(w=>`<option value="${w}">`).join('');
+$('#ward').value=LS('pv_ward')||'';$('#ward').addEventListener('input',e=>LS('pv_ward',e.target.value.trim()));
+$('#surveyDate').value=today();$('#surveyor').value=LS('pv_sv')||'';$('#vby').value=LS('pv_vby')||'';
+$('#lm').value=$('#vm').value=$('#sm').value=today().slice(0,7);URL_=(window.PI_CONFIG&&PI_CONFIG.prevalenceUrl)||URL_||LS('pv_url')||'';
+$$('nav button').forEach(b=>b.onclick=()=>{$$('nav button').forEach(x=>x.classList.toggle('on',x===b));['form','list','ver','sum'].forEach(t=>$('#t-'+t).classList.toggle('hide',t!==b.dataset.t))});
+
+// ---- ฟอร์ม ----
+let W=[];
+const drawW=()=>{
+  $('#wlist').innerHTML=W.map((w,i)=>`<div class="w ${w.type}"><b>${w.type==='PI'?'แผลกดทับ':'แผล IAD'} #${i+1}</b> <button class="btn s" data-del="${i}" style="padding:2px 10px;float:right">ลบ</button>
+  <div class="g"><label class="f">ตำแหน่ง<select data-i="${i}" data-f="site">${SITES.map(s=>`<option ${s===w.site?'selected':''}>${s}</option>`).join('')}</select></label>
+  <label class="f">ด้าน<select data-i="${i}" data-f="side">${['','ซ้าย','ขวา','กลาง'].map(s=>`<option ${s===w.side?'selected':''}>${s}</option>`).join('')}</select></label>
+  <label class="f">${w.type==='PI'?'ระดับแผล':'ระดับ IAD'}<select data-i="${i}" data-f="level">${(w.type==='PI'?PIL:IADL).map(s=>`<option ${s===w.level?'selected':''}>${s}</option>`).join('')}</select></label>
+  <label class="f">รูปตำแหน่งแผล<input type="file" accept="image/*" capture="environment" data-i="${i}" data-f="photo"></label></div>
+  ${w.photo?`<img class="thumb" src="${w.photo}">`:''}</div>`).join('');
+  const pi=W.filter(w=>w.type==='PI').length,ia=W.length-pi;
+  $('#wsum').textContent=`จำนวนแผลกดทับ ${pi} แผล • IAD ${ia} แผล`;
+};
+const add=t=>{W.push({type:t,site:SITES[0],side:'',level:t==='PI'?'1':'Cat 1',photo:''});drawW()};
+$('#addPI').onclick=()=>add('PI');$('#addIAD').onclick=()=>add('IAD');
+$('#wlist').addEventListener('click',e=>{if(e.target.dataset.del!==undefined){W.splice(+e.target.dataset.del,1);drawW()}});
+$('#wlist').addEventListener('change',async e=>{const t=e.target,i=t.dataset.i;if(i===undefined)return;
+  if(t.dataset.f==='photo'){if(t.files[0]){W[i].photo=await shrink(t.files[0]);drawW()}}else W[i][t.dataset.f]=t.value});
+const shrink=f=>new Promise(r=>{const im=new Image();im.onload=()=>{const k=Math.min(1,900/Math.max(im.width,im.height)),c=document.createElement('canvas');
+  c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);r(c.toDataURL('image/jpeg',.7))};im.src=URL.createObjectURL(f)});
+$('#group').onchange=()=>$('#gOtherWrap').classList.toggle('hide',$('#group').value!=='อื่นๆ');
+document.addEventListener('change',()=>{$('#whereWrap').classList.toggle('hide',rv('riskRecorded')!=='บันทึก');$('#dBE').textContent=be($('#surveyDate').value)+' (พ.ศ.)'});
+$('#dBE').textContent=be($('#surveyDate').value)+' (พ.ศ.)';
+
+// ---- ส่งข้อมูล / คิว ----
+const post=async d=>{const r=await fetch(URL_,{method:'POST',body:JSON.stringify({...d,code:CODE})});const j=await r.json();
+  if(!j.ok){if(j.error==='unauthorized'){CODE='';localStorage.removeItem('pi_code');showLogin();throw new Error('รหัสไม่ถูกต้องหรือหมดสิทธิ์ กรุณาเข้าสู่ระบบใหม่')}if(j.error==='forbidden')throw new Error('ไม่มีสิทธิ์ทำรายการนี้ (เฉพาะผู้ดูแลระบบ)');throw new Error(j.error)}return j};
+const info=()=>{const n=(LS('pv_q')||[]).length;$('#qinfo').textContent=n?`⏳ มี ${n} รายการรอส่ง (ส่งซ้ำอัตโนมัติ)`:''};
+async function flush(){const q=LS('pv_q')||[];if(!q.length||!URL_)return info();const rest=[];for(const d of q){try{await post(d)}catch(e){rest.push(d)}}LS('pv_q',rest);info()}
+setInterval(flush,30000);addEventListener('online',flush);
+$('#save').onclick=async()=>{
+  if(!URL_)return toast('กรุณาตั้งค่า URL (⚙️) ก่อน');
+  if(!$('#ward').value.trim())return toast('กรุณาระบุหน่วยงาน');
+  if(!$('#hn').value.trim())return toast('กรุณากรอก HN หรือเลขเตียง');
+  if(!$('#group').value)return toast('กรุณาเลือกกลุ่มงาน');
+  for(const n of['prePI','preIAD','riskRecorded'])if(!rv(n))return toast('กรุณาตอบข้อมูลให้ครบ');
+  const pi=W.filter(w=>w.type==='PI').length;
+  const d={id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),surveyDate:$('#surveyDate').value,ward:$('#ward').value.trim(),
+    hn:$('#hn').value.trim(),age:$('#age').value,sex:$('#sex').value,dx:$('#dx').value.trim(),group:$('#group').value,groupOther:$('#groupOther').value.trim(),
+    prePI:rv('prePI'),preIAD:rv('preIAD'),braden:$('#braden').value,riskRecorded:rv('riskRecorded'),
+    recordWhere:rv('riskRecorded')==='บันทึก'?$$('[name=where]:checked').map(x=>x.value).join(', '):'',
+    piCount:pi,iadCount:W.length-pi,wounds:W.map(w=>({...w})),surveyor:$('#surveyor').value.trim()};
+  LS('pv_sv',d.surveyor);$('#save').disabled=true;
+  try{await post(d);toast('✅ ส่งข้อมูลสำเร็จ')}catch(e){const q=LS('pv_q')||[];q.push(d);LS('pv_q',q);toast('ส่งไม่สำเร็จ เก็บไว้ในคิวแล้ว')}
+  $('#save').disabled=false;info();
+  ['hn','age','dx','braden','groupOther'].forEach(i=>$('#'+i).value='');$('#sex').value=$('#group').value='';
+  $$('#t-form input[type=radio],#t-form input[type=checkbox]').forEach(x=>x.checked=false);$('#whereWrap').classList.add('hide');$('#gOtherWrap').classList.add('hide');W=[];drawW();scrollTo(0,0);
+};
+
+// ---- โหลดข้อมูล ----
+async function load(ym,ward){if(!URL_)throw new Error('ยังไม่ได้ตั้งค่า URL');return (await post({action:'list',ym,ward})).rows}
+const grp=r=>r.group==='อื่นๆ'&&r.groupOther?'อื่นๆ: '+r.groupOther:r.group;
+let L=[];
+$('#lgo').onclick=async()=>{try{L=await load($('#lm').value,$('#ls').value==='own'?$('#ward').value:'');
+  $('#ltab').innerHTML='<tr><th>วันที่</th><th>หอ</th><th>HN/เตียง</th><th>กลุ่มงาน</th><th>PI ก่อน admit</th><th>IAD ก่อน admit</th><th>Braden</th><th>บันทึก</th><th>PI</th><th>IAD</th><th>แผล</th><th>ตรวจสอบ</th></tr>'+
+  (L.map(r=>`<tr><td>${be(r.surveyDate)}</td><td>${esc(r.ward)}</td><td>${esc(r.hn)}</td><td>${esc(grp(r))}</td><td>${r.prePI}</td><td>${r.preIAD}</td><td>${esc(r.braden)}</td><td>${r.riskRecorded}${r.recordWhere?' ('+esc(r.recordWhere)+')':''}</td><td>${r.piCount}</td><td>${r.iadCount}</td>
+  <td>${r.wounds.map(w=>`${w.type==='PI'?'':'IAD '}${esc(w.site)}${w.side?' '+w.side:''} L:${esc(w.level)}${w.photoUrl?` <a href="${w.photoUrl}" target="_blank">📷</a>`:''}`).join('<br>')}</td><td>${r.verify?'<span class="tag y">ตรวจแล้ว</span>':'<span class="tag m">รอ</span>'}</td></tr>`).join('')||'<tr><td>ไม่พบข้อมูล</td></tr>')}catch(e){toast(e.message)}};
+$('#lcsv').onclick=()=>{if(!L.length)return toast('ยังไม่มีข้อมูล');
+  const h=['surveyDate','ward','hn','age','sex','dx','group','groupOther','prePI','preIAD','braden','riskRecorded','recordWhere','piCount','iadCount','wounds','surveyor'];
+  const c=[h.join(',')].concat(L.map(r=>h.map(k=>{let v=k==='wounds'?r.wounds.map(w=>`${w.type} ${w.site} ${w.side||''} ${w.level}`).join(' | '):r[k];return `"${String(v).replace(/"/g,'""')}"`}).join(','))).join('\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+c],{type:'text/csv'}));a.download=`prevalence-${$('#lm').value}.csv`;a.click()};
+
+// ---- ตรวจสอบความถูกต้อง ----
+let V=[];
+const yn=(n,cur)=>`<span class="pills" style="display:inline-flex"><label><input type="radio" name="${n}" value="Y" ${cur==='Y'?'checked':''}>ถูก</label><label><input type="radio" name="${n}" value="N" ${cur==='N'?'checked':''}>ไม่ถูก</label></span>`;
+function drawV(){
+  const list=V.map((r,i)=>[r,i]).filter(([r])=>$('#vf').value==='all'||!r.verify);
+  $('#vlist').innerHTML=list.map(([r,i])=>{const v=r.verify||{};return `<div class="card"><b>${esc(r.hn)}</b> • ${esc(r.ward)} • ${be(r.surveyDate)} • ${esc(grp(r))} ${r.verify?'<span class="tag y">ตรวจแล้ว</span>':''}
+  <div class="v">จำนวนแผลกดทับที่หน่วยงานตอบ: <b>${r.piCount}</b> ${yn('c'+i,v.count)} ถ้าไม่ถูก จำนวนจริง <input type="number" min="0" id="tc${i}" value="${v.trueCount??''}" style="width:80px;display:inline-block"></div>
+  ${r.wounds.filter(w=>w.type==='PI').map((w,j)=>`<div class="v">แผล #${j+1}: ${esc(w.site)} ${w.side||''} • ระดับ ${esc(w.level)} ${w.photoUrl?`<a href="${w.photoUrl}" target="_blank">📷 ดูรูป</a>`:''}<br>
+   ตำแหน่ง ${yn(`s${i}_${j}`,(v.wounds||[])[j]?.site)} ระดับ ${yn(`l${i}_${j}`,(v.wounds||[])[j]?.level)} <input id="f${i}_${j}" placeholder="แก้ไขเป็น (ตำแหน่ง/ระดับที่ถูก)" value="${esc((v.wounds||[])[j]?.fix||'')}"></div>`).join('')}
+  <div class="v"><input id="vn${i}" placeholder="หมายเหตุ" value="${esc(v.note||'')}"> <button class="btn" data-sv="${i}" style="margin-top:6px">บันทึกผลตรวจสอบ</button></div></div>`}).join('')||'<div class="card">ไม่มีรายการ</div>';
+}
+$('#vgo').onclick=async()=>{try{LS('pv_vby',$('#vby').value);V=await load($('#vm').value,$('#vw').value);drawV()}catch(e){toast(e.message)}};
+$('#vf').onchange=drawV;
+$('#vlist').addEventListener('click',async e=>{const i=e.target.dataset.sv;if(i===undefined)return;const r=V[i];
+  if(!$('#vby').value.trim())return toast('กรุณากรอกเลข รพก. ผู้ตรวจสอบ');
+  const c=rv('c'+i);if(!c)return toast('กรุณาตรวจจำนวนแผล');
+  const ws=r.wounds.filter(w=>w.type==='PI').map((w,j)=>({site:rv(`s${i}_${j}`),level:rv(`l${i}_${j}`),fix:$(`#f${i}_${j}`).value.trim()}));
+  if(ws.some(w=>!w.site||!w.level))return toast('กรุณาตรวจตำแหน่งและระดับให้ครบทุกแผล');
+  const verify={by:$('#vby').value.trim(),date:today(),count:c,trueCount:$('#tc'+i).value,wounds:ws,note:$('#vn'+i).value.trim()};
+  try{await post({action:'verify',id:r.id,verify});r.verify=verify;toast('✅ บันทึกผลตรวจสอบแล้ว');drawV()}catch(err){toast(err.message)}});
+
+// ---- สรุป ----
+const pct=(a,b)=>b?(a*100/b).toFixed(1)+'%':'-';
+$('#sgo').onclick=async()=>{try{const R=await load($('#sm').value,'');
+  const hp=r=>r.piCount>0,tot=R.length,pt=R.filter(hp).length,ha=R.filter(r=>hp(r)&&r.prePI==='ไม่มี').length;
+  const ver=R.filter(r=>r.verify),cOk=ver.filter(r=>r.verify.count==='Y').length;
+  const ws=ver.flatMap(r=>r.verify.wounds),sOk=ws.filter(w=>w.site==='Y').length,lOk=ws.filter(w=>w.level==='Y').length;
+  $('#skp').innerHTML=`<div class="kp"><div>ผู้ป่วยที่สำรวจ<div class="num">${tot}</div></div><div>ความชุกแผลกดทับ<div class="num">${pct(pt,tot)}</div><small>${pt} ราย</small></div>
+  <div>เกิดใน รพ. (ไม่มีก่อน admit)<div class="num">${pct(ha,tot)}</div><small>${ha} ราย</small></div><div>บันทึกประเมินความเสี่ยง<div class="num">${pct(R.filter(r=>r.riskRecorded==='บันทึก').length,tot)}</div></div>
+  <div>ตอบถูก: จำนวน/ตำแหน่ง/ระดับ<div class="num" style="font-size:18px">${pct(cOk,ver.length)} / ${pct(sOk,ws.length)} / ${pct(lOk,ws.length)}</div><small>ตรวจแล้ว ${ver.length}/${tot}</small></div></div>`;
+  const tab=(title,keyf,keys)=>{const by={};R.forEach(r=>{const k=keyf(r)||'-';(by[k]=by[k]||[]).push(r)});
+    return `<table><tr><th>${title}</th><th>ผู้ป่วย</th><th>มี PI</th><th>ความชุก</th><th>PI ก่อน admit</th><th>เกิดใน รพ.</th><th>IAD ก่อน admit</th><th>บันทึกความเสี่ยง</th><th>ตรวจแล้ว</th></tr>`+
+    Object.keys(by).sort().map(k=>{const a=by[k];return `<tr><td>${esc(k)}</td><td>${a.length}</td><td>${a.filter(hp).length}</td><td>${pct(a.filter(hp).length,a.length)}</td><td>${a.filter(r=>r.prePI==='มี').length}</td><td>${a.filter(r=>hp(r)&&r.prePI==='ไม่มี').length}</td><td>${a.filter(r=>r.preIAD==='มี').length}</td><td>${pct(a.filter(r=>r.riskRecorded==='บันทึก').length,a.length)}</td><td>${a.filter(r=>r.verify).length}</td></tr>`}).join('')+'</table>'};
+  const st={};R.flatMap(r=>r.wounds).forEach(w=>{const k=(w.type==='PI'?'PI ระดับ ':'IAD ')+w.level;st[k]=(st[k]||0)+1});
+  $('#sres').innerHTML=tab('หอผู้ป่วย',r=>r.ward)+'<br>'+tab('กลุ่มงาน',grp)+'<br><table><tr><th>ระดับแผล</th><th>จำนวนแผล</th></tr>'+(Object.keys(st).sort().map(k=>`<tr><td>${k}</td><td>${st[k]}</td></tr>`).join('')||'<tr><td>-</td><td>0</td></tr>')+'</table>'
+  }catch(e){toast(e.message)}};
+drawW();info();flush();
+</script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+{
+  "name": "ระบบเฝ้าระวังและป้องกันแผลกดทับ",
+  "short_name": "แผลกดทับ",
+  "description": "บันทึกการเฝ้าระวัง Braden และสำรวจความชุกแผลกดทับ",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#eef5f7",
+  "theme_color": "#0e7490",
+  "lang": "th",
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ],
+  "shortcuts": [
+    {"name": "บันทึกเฝ้าระวัง (Braden)", "short_name": "เฝ้าระวัง", "url": "assessment.html", "icons": [{"src": "icons/icon-192.png", "sizes": "192x192"}]},
+    {"name": "สำรวจความชุก", "short_name": "ความชุก", "url": "prevalence.html", "icons": [{"src": "icons/icon-192.png", "sizes": "192x192"}]}
+  ]
+}
